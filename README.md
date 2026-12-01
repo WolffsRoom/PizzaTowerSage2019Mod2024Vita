@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/LogoSage2019Plus.png" alt="Pizza Tower '19 Plus: SAGE Demo Vita" width="240">
+  <img src="assets/LogoSage2019Plus.png" alt="Pizza Tower '19 Plus: SAGE Demo Vita" width="190">
 </p>
 
 <p align="center">
-  An unofficial port of <strong>Pizza Tower '19 Plus: SAGE Demo (v1.0.3)</strong> for the PlayStation Vita.
+  <em>An unofficial port of <strong>Pizza Tower '19 Plus: SAGE Demo (v1.0.3)</strong> for the PlayStation Vita.</em>
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
   <a href="https://github.com/ButterscotchRunner/Butterscotch">Butterscotch</a>
 </p>
 
-PizzaTowerSage2019Mod2024Vita runs the Windows GameMaker 2023+ data of **Pizza Tower '19 Plus: SAGE Demo** through a specialized, PlayStation Vita-focused build of [Butterscotch](https://github.com/ButterscotchRunner/Butterscotch), powered by [VitaGL](https://github.com/Rinnegatamante/vitaGL) and the Modern-GL renderer. The port adds native PlayStation Vita controls recognized directly as a PlayStation gamepad from startup, OpenAL + FMOD Studio event streaming, compressed BPAK v1 archive loading, SGX543-compliant BC3-aware palette-swapping shaders, native C fast-paths for Juju Adams' Input 7.0 and enemy physics, and a custom 60 FPS scooter loading screen.
+**Pizza Tower Sage 2019 Mod 2024 Vita** runs the Windows GameMaker 2023+ data of **Pizza Tower '19 Plus: SAGE Demo** through a specialized, PlayStation Vita-focused build of [Butterscotch](https://github.com/ButterscotchRunner/Butterscotch), powered by [VitaGL](https://github.com/Rinnegatamante/vitaGL) and the Modern-GL renderer.
 
 > [!IMPORTANT]
 > This repository and its releases do **not** include the proprietary game assets of *Pizza Tower* or *Pizza Tower '19 Plus*. You must obtain the free PC release from the official [Pizza Tower '19 Plus: SAGE 2024 Demo](https://pizza-tower-19-plus.itch.io/pizza-tower-19-plus-sage-2024-demo) page on itch.io. The VPK cannot run by itself: the user's game data must be prepared and copied to `ux0:data/pt19plus/`.
@@ -33,8 +33,6 @@ PizzaTowerSage2019Mod2024Vita runs the Windows GameMaker 2023+ data of **Pizza T
 </div>
 
 ---
-
-The current test build is **v0.18-test**, based on **Pizza Tower '19 Plus: SAGE Demo (v1.0.3)** (GameMaker 2023+ / WAD17). It is playable on real PlayStation Vita hardware with VitaGL acceleration, full audio, working in-game options and save management, and zero GPU crashes.
 
 Explore the reworked Snicksoft Hub and every playable stage from the SAGE 2024 Demo:
 - **Burried Pizza Ruins** (Tutorial)
