@@ -44,3 +44,9 @@ __pycache__/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Local packaging resources and game mods
+/packaging/
+/mods/
+/Trophy/
+*.bak

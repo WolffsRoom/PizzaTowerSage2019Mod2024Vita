@@ -37,6 +37,84 @@ An unofficial PlayStation Vita port of the [Pizza Tower '19 Plus: SAGE Demo](htt
 - Custom loading screen, LiveArea and digital manual
 - Save support, trophies and optional Brazilian Portuguese translation
 
+## Technical Overview
+
+The port runs the original GameMaker bytecode through a specialized C/C++ implementation of Butterscotch for PlayStation Vita. It does not emulate Windows or execute the original PC binary.
+
+The runtime combines a GameMaker virtual machine with native fast paths, a vitaGL Modern-GL renderer and a custom audio backend. The objective is to preserve the original gameplay and visual identity while reducing CPU, GPU and memory overhead.
+
+| Component | Implementation |
+| :--- | :--- |
+| Game engine | GameMaker bytecode (WAD17) |
+| Runtime | Customized Butterscotch |
+| Graphics | vitaGL and Modern-GL |
+| GPU | PowerVR SGX543 |
+| Textures | BC3 (DXT5) and RGBA4444 |
+| Audio | OpenAL with native FMOD event support |
+| Input | Native PlayStation gamepad profile |
+| Data storage | BPAK archives |
+| Target display | 960 × 544 |
+
+## Technical Changes and Optimizations
+
+**GameMaker runtime**
+
+- Extended support for modern GML bytecode, structs, methods and dynamic string formatting.
+- Corrected stack handling and arithmetic result types used by complex menus and game scripts.
+- Added bounds checks for tilemap operations and safer handling of save data.
+- Improved localization placeholder substitution for gameplay counters and option labels.
+
+**Graphics and memory management**
+
+- Prepared texture pages using hardware BC3 compression for large sprite sheets and RGBA4444 for selected UI and tile textures.
+- A resident texture budget of 180 MiB reduces repeated texture uploads and evictions during gameplay.
+- Camera-frustum culling skips off-screen sprites and tiles, reducing draw submissions.
+- Small HUD surfaces can be replayed directly into the framebuffer using scissor clipping, reducing framebuffer switches.
+- Adapted palette swapping, premultiplied alpha, outlines, color flashes, masks and other shaders for the Vita GPU.
+- Palette remapping compensates for BC3 interpolation around color-keyed sprite edges.
+
+**CPU and input**
+
+- Native C fast paths for frequently executed collision, slope and enemy movement routines reduce GameMaker VM overhead.
+- Accelerated input polling, gamepad detection and input state updates.
+- Automatic PlayStation gamepad recognition at startup, with native button glyphs and customizable bindings.
+- Native frame pacing and configurable frame rate options.
+
+**Audio**
+
+- Custom FMOD Studio compatibility layer maps the original game's audio events to OpenAL.
+- Compressed OGG music is streamed while short WAV sound effects are cached.
+- Volume and playback state are synchronized with game options and pause behavior.
+
+**PlayStation Vita integration**
+
+- Custom animated scooter loading screen with progress information while game data is parsed on a background thread.
+- Dedicated Title ID `PT19PLUS1`, keeping the installation separate from other Pizza Tower ports.
+- Custom LiveArea artwork, digital manual and trophy integration.
+- Optional Brazilian Portuguese translation with language selection when the corresponding archive is installed.
+
+## Runtime Architecture
+
+```text
+GameMaker data and prepared assets
+                 |
+          BPAK archives
+                 |
+       Butterscotch Vita runtime
+                 |
+   GameMaker VM and native C fast paths
+                 |
+    vitaGL rendering and OpenAL audio
+                 |
+          PlayStation Vita
+```
+
+## Game Content
+
+Explore the reworked Snicksoft Hub and stages of the SAGE demo, including Buried Pizza Ruins, Archaic Entry, Pizzascape, Ancient Cheese, Bloodsauce Dungeon and Dragon's Lair.
+
+The port includes NPC dialogue, badges, Cowboy Tasks, Pizza Time, rank screens and in-game options.
+
 ## Requirements
 
 - A modded PlayStation Vita with HENkaku or Ensō
@@ -99,6 +177,57 @@ Pizza Tower '19 Plus uses Juju Adams' Input framework and automatically boots wi
 
 ---
 
+## Data Structure
+
+```text
+ux0:data/pt19plus/
+    pt19plus_data.pak
+    pt19plus_tex.pak
+    pt19plus_ptbr.pak
+```
+
+| Archive | Contents |
+| :--- | :--- |
+| `pt19plus_data.pak` | GameMaker data, audio and runtime resources |
+| `pt19plus_tex.pak` | Vita-prepared compressed textures |
+| `pt19plus_ptbr.pak` | Optional Brazilian Portuguese translation |
+
+Game data is distributed separately from the source tree. The existing port VPK also contains packaging resources such as LiveArea graphics, the manual and a small runtime patch archive.
+
+## Building from Source
+
+The repository includes the Vita application source, modified Butterscotch and vitaGL source, CMake configuration and build scripts. The dependency snapshots retain their upstream license notices.
+
+**Requirements**
+
+- Git, Python 3 and Docker
+- The published port VPK for packaging resources
+- The prepared game data for running the resulting application on Vita
+
+Clone the repository and extract the packaging resources from a downloaded release VPK:
+
+```bash
+git clone https://github.com/WolffsRoom/PizzaTowerSage2019Mod2024Vita.git
+cd PizzaTowerSage2019Mod2024Vita
+python3 scripts/prepare-packaging.py /path/to/downloaded-port.vpk
+```
+
+**Linux or macOS**
+
+```bash
+docker run --rm -v "$PWD:/project" -w /project atamanenko/vitasdk-softfp:latest bash scripts/build-vita.sh
+```
+
+**Windows PowerShell**
+
+```powershell
+docker run --rm -v "${PWD}:/project" -w /project atamanenko/vitasdk-softfp:latest bash scripts/build-vita.sh
+```
+
+The resulting VPK is generated at `build/PizzaTower19Plus.vpk`. The build compiles vitaGL from source before compiling and packaging the Vita application. The existing release VPK supplies packaging resources only, not the executable.
+
+For more information on build options and dependency sources, see [BUILDING.md](BUILDING.md) and [third-party source notes](third_party/README.md).
+
 ## Credits
 
 - [PTPTeam Jr](https://pizza-tower-19-plus.itch.io/pizza-tower-19-plus-sage-2024-demo) for Pizza Tower '19 Plus: SAGE Demo
@@ -112,6 +241,8 @@ Pizza Tower '19 Plus uses Juju Adams' Input framework and automatically boots wi
 - Wolff's Room for the PS Vita port
 
 ## Legal Notice
+
+The bundled Butterscotch and vitaGL source retains its original license notices. See [third-party source notes](third_party/README.md) for details.
 
 This is an unofficial, non-commercial fan port. All original game assets and characters belong to their respective owners. The project is not affiliated with or endorsed by Tour De Pizza or PTPTeam Jr.
 
