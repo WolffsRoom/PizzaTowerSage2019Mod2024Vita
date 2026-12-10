@@ -16,17 +16,17 @@
   <a href="https://github.com/ButterscotchRunner/Butterscotch">Butterscotch</a>
 </p>
 
+<div align="center">
+  <a href="https://github.com/WolffsRoom/PizzaTowerSage2019Mod2024Vita/releases"><img src="https://img.shields.io/github/downloads/WolffsRoom/PizzaTowerSage2019Mod2024Vita/total?style=for-the-badge&color=blue&logo=github" alt="Downloads"></a>
+  <a href="https://github.com/WolffsRoom/PizzaTowerSage2019Mod2024Vita/releases/latest"><img src="https://img.shields.io/github/v/release/WolffsRoom/PizzaTowerSage2019Mod2024Vita?style=for-the-badge&color=brightgreen&logo=github" alt="Release"></a>
+  <a href="https://pizza-tower-19-plus.itch.io/pizza-tower-19-plus-sage-2024-demo"><img src="https://img.shields.io/badge/SOURCE-PC%2FITCH.IO-fa5c5c?style=for-the-badge&logo=itchdotio&logoColor=white" alt="Source: Pizza Tower '19 Plus: SAGE 2024 Demo"></a>
+  <img src="https://img.shields.io/badge/STATE-PLAYABLE-brightgreen?style=for-the-badge" alt="State">
+</div>
+
 ## About
 
 An unofficial PlayStation Vita port of the [Pizza Tower '19 Plus: SAGE Demo](https://pizza-tower-19-plus.itch.io/pizza-tower-19-plus-sage-2024-demo), built on a customized [Butterscotch](https://github.com/ButterscotchRunner/Butterscotch) runner with [vitaGL](https://github.com/Rinnegatamante/vitaGL).
 
-<div align="center">
-  <a href="https://github.com/WolffsRoom/PizzaTowerSage2019Mod2024Vita/releases"><img src="https://img.shields.io/github/downloads/WolffsRoom/PizzaTowerSage2019Mod2024Vita/total?style=for-the-badge&color=blue&logo=github" alt="Downloads"></a>
-  <a href="https://github.com/WolffsRoom/PizzaTowerSage2019Mod2024Vita/releases/latest"><img src="https://img.shields.io/github/v/release/WolffsRoom/PizzaTowerSage2019Mod2024Vita?style=for-the-badge&color=brightgreen&logo=github" alt="Release"></a>
-  <br>
-  <a href="https://pizza-tower-19-plus.itch.io/pizza-tower-19-plus-sage-2024-demo"><img src="https://img.shields.io/badge/SOURCE-PC%2FITCH.IO-fa5c5c?style=for-the-badge&logo=itchdotio&logoColor=white" alt="Source: Pizza Tower '19 Plus: SAGE 2024 Demo"></a>
-  <img src="https://img.shields.io/badge/STATE-PLAYABLE-brightgreen?style=for-the-badge" alt="State">
-</div>
 
 ## Features
 
@@ -37,23 +37,96 @@ An unofficial PlayStation Vita port of the [Pizza Tower '19 Plus: SAGE Demo](htt
 - Custom loading screen, LiveArea and digital manual
 - Save support, trophies (requires NoTrpDrm) and optional Brazilian Portuguese translation
 
+## Game Content
+
+Explore the reworked Snicksoft Hub and stages of the SAGE demo, including Buried Pizza Ruins, Archaic Entry, Pizzascape, Ancient Cheese, Bloodsauce Dungeon and Dragon's Lair.
+
+The port includes NPC dialogue, badges, Cowboy Tasks, Pizza Time, rank screens and in-game options.
+
+## Requirements
+
+- A PlayStation Vita running HENkaku / Enso on firmware 3.60 or 3.65;
+- [kubridge](https://github.com/bythos14/kubridge) plugin installed;
+- [FdFix](https://github.com/TheOfficialFloW/FdFix) plugin installed (or equivalent rePatch file-descriptor handling);
+- `libshacccg.suprx` runtime shader compiler installed (using ShaRKBR3ED / VitaDB);
+
+## Installation
+
+1. Download the VPK and `pt19plus.zip` from [GitHub Releases](https://github.com/WolffsRoom/PizzaTowerSage2019Mod2024Vita/releases/latest).
+2. Install the VPK using VitaShell.
+3. Extract the ZIP to `ux0:data/`. The resulting folder should be `ux0:data/pt19plus/`.
+4. Launch the game from the LiveArea.
+
+---
+
+## Screenshots
+
+<p align="center">
+  <img src="assets/screenshots/2026-11-30-231547-078126.png" alt="Pizza Tower '19 Plus Vita - Title Screen" width="48%">
+  <img src="assets/screenshots/2026-11-30-231603-761473.png" alt="Pizza Tower '19 Plus Vita - Scooter Transition" width="48%">
+</p>
+
+<p align="center">
+  <img src="assets/screenshots/2026-11-30-231619-877293.png" alt="Pizza Tower '19 Plus Vita - Tutorial with PlayStation Prompts" width="48%">
+  <img src="assets/screenshots/2026-11-30-231730-114357.png" alt="Pizza Tower '19 Plus Vita - Snicksoft Hub (Pizzascape Portal)" width="48%">
+</p>
+
+<p align="center">
+  <img src="assets/screenshots/2026-11-30-231746-480723.png" alt="Pizza Tower '19 Plus Vita - Pizzascape Entrance and HUD" width="48%">
+  <img src="assets/screenshots/2026-11-30-231811-118315.png" alt="Pizza Tower '19 Plus Vita - Pizzascape Gameplay and Combo" width="48%">
+</p>
+
+<p align="center">
+  <img src="assets/screenshots/2026-11-30-231624-315482.png" alt="Pizza Tower '19 Plus Vita - Pause Menu" width="48%">
+  <img src="assets/screenshots/2026-11-30-231552-333458.png" alt="Pizza Tower '19 Plus Vita - Options Menu" width="48%">
+</p>
+
+<sub>Captures recorded on real hardware (PS Vita PCH-1001)</sub>
+
+
+---
+
+## Controls
+
+Pizza Tower '19 Plus uses Juju Adams' Input framework and automatically boots with the PlayStation Vita recognized as a native PlayStation gamepad (`ps4` layout). Bindings can also be customized inside the in-game Options menu.
+
+<div align="center">
+
+| PS Vita Input | Glyph | Input Binding | Action |
+| :--- | :---: | :--- | :--- |
+| **D-Pad** | <img src="assets/ps4_glyphs/dpad.png" height="24" alt="D-Pad"> | Directional (`dpad up/down/left/right`) | Move Peppino, duck/groundpound (**Down**), enter doors and portals (**Up**), charge Super Jump (**Up** while running), navigate menus |
+| **Left Stick** | <img src="assets/ps4_glyphs/dpad.png" height="24" alt="Left Stick"> | Left Thumbstick (`thumbstick l`) | Analog movement, crouch/groundpound, Super Jump |
+| **Cross** | <img src="assets/ps4_glyphs/cross.png" height="24" alt="Cross"> | `gamepad face south` | Jump, confirm in menus |
+| **Square** | <img src="assets/ps4_glyphs/square.png" height="24" alt="Square"> | `gamepad face west` | Grab / Dash Attack |
+| **Circle** | <img src="assets/ps4_glyphs/circle.png" height="24" alt="Circle"> | `gamepad face east` | Taunt / Parry, cancel/back in menus |
+| **L / L1** | <img src="assets/ps4_glyphs/l1.png" height="18" alt="L1"> | `gamepad shoulder l` / `trigger l` | Shoot / Throw |
+| **R / R1** | <img src="assets/ps4_glyphs/r1.png" height="18" alt="R1"> | `gamepad shoulder r` / `trigger r` | Mach Dash / Run |
+| **Start** | <img src="assets/ps4_glyphs/start.png" height="18" alt="Start"> | `gamepad start` | Pause / resume gameplay, open pause menu |
+| **Select** | <img src="assets/ps4_glyphs/select.png" height="18" alt="Select"> | `gamepad select` | Pause / secondary menu confirm |
+
+</div>
+
+---
+
+
 ## Technical Overview
 
 The port runs the original GameMaker bytecode through a specialized C/C++ implementation of Butterscotch for PlayStation Vita. It does not emulate Windows or execute the original PC binary.
 
 The runtime combines a GameMaker virtual machine with native fast paths, a vitaGL Modern-GL renderer and a custom audio backend. The objective is to preserve the original gameplay and visual identity while reducing CPU, GPU and memory overhead.
 
+<div align="center">
+
 | Component | Implementation |
-| :--- | :--- |
+| :---: | :---: |
 | Game engine | GameMaker bytecode (WAD17) |
 | Runtime | Customized Butterscotch |
 | Graphics | vitaGL and Modern-GL |
-| GPU | PowerVR SGX543 |
 | Textures | BC3 (DXT5) and RGBA4444 |
 | Audio | OpenAL with native FMOD event support |
 | Input | Native PlayStation gamepad profile |
 | Data storage | BPAK archives |
-| Target display | 960 × 544 |
+</div>
 
 ## Technical Changes and Optimizations
 
@@ -110,72 +183,6 @@ GameMaker data and prepared assets
                  |
           PlayStation Vita
 ```
-
-## Game Content
-
-Explore the reworked Snicksoft Hub and stages of the SAGE demo, including Buried Pizza Ruins, Archaic Entry, Pizzascape, Ancient Cheese, Bloodsauce Dungeon and Dragon's Lair.
-
-The port includes NPC dialogue, badges, Cowboy Tasks, Pizza Time, rank screens and in-game options.
-
-## Requirements
-
-- A modded PlayStation Vita with HENkaku or Ensō
-- [kubridge](https://github.com/bythos14/kubridge)
-- [FdFix](https://github.com/TheOfficialFloW/FdFix) or compatible rePatch setup
-- `libshacccg.suprx`
-
-## Installation
-
-1. Download the VPK and `pt19plus.zip` from [GitHub Releases](https://github.com/WolffsRoom/PizzaTowerSage2019Mod2024Vita/releases/latest).
-2. Install the VPK using VitaShell.
-3. Extract the ZIP to `ux0:data/`. The resulting folder should be `ux0:data/pt19plus/`.
-4. Launch the game from the LiveArea.
-
----
-
-## Screenshots
-
-<p align="center">
-  <img src="assets/screenshots/2026-11-30-231547-078126.png" alt="Pizza Tower '19 Plus Vita - Title Screen" width="48%">
-  <img src="assets/screenshots/2026-11-30-231603-761473.png" alt="Pizza Tower '19 Plus Vita - Scooter Transition" width="48%">
-</p>
-
-<p align="center">
-  <img src="assets/screenshots/2026-11-30-231619-877293.png" alt="Pizza Tower '19 Plus Vita - Tutorial with PlayStation Prompts" width="48%">
-  <img src="assets/screenshots/2026-11-30-231730-114357.png" alt="Pizza Tower '19 Plus Vita - Snicksoft Hub (Pizzascape Portal)" width="48%">
-</p>
-
-<p align="center">
-  <img src="assets/screenshots/2026-11-30-231746-480723.png" alt="Pizza Tower '19 Plus Vita - Pizzascape Entrance and HUD" width="48%">
-  <img src="assets/screenshots/2026-11-30-231811-118315.png" alt="Pizza Tower '19 Plus Vita - Pizzascape Gameplay and Combo" width="48%">
-</p>
-
-<p align="center">
-  <img src="assets/screenshots/2026-11-30-231624-315482.png" alt="Pizza Tower '19 Plus Vita - Pause Menu" width="48%">
-  <img src="assets/screenshots/2026-11-30-231552-333458.png" alt="Pizza Tower '19 Plus Vita - Options Menu" width="48%">
-</p>
-
----
-
-## Controls
-
-Pizza Tower '19 Plus uses Juju Adams' Input framework and automatically boots with the PlayStation Vita recognized as a native PlayStation gamepad (`ps4` layout). Bindings can also be customized inside the in-game Options menu.
-
-<div align="center">
-
-| PS Vita Input | Glyph | Input Binding | Action |
-| :--- | :---: | :--- | :--- |
-| **D-Pad** | <img src="assets/ps4_glyphs/dpad.png" height="24" alt="D-Pad"> | Directional (`dpad up/down/left/right`) | Move Peppino, duck/groundpound (**Down**), enter doors and portals (**Up**), charge Super Jump (**Up** while running), navigate menus |
-| **Left Stick** | <img src="assets/ps4_glyphs/dpad.png" height="24" alt="Left Stick"> | Left Thumbstick (`thumbstick l`) | Analog movement, crouch/groundpound, Super Jump |
-| **Cross** | <img src="assets/ps4_glyphs/cross.png" height="24" alt="Cross"> | `gamepad face south` | Jump, confirm in menus |
-| **Square** | <img src="assets/ps4_glyphs/square.png" height="24" alt="Square"> | `gamepad face west` | Grab / Dash Attack |
-| **Circle** | <img src="assets/ps4_glyphs/circle.png" height="24" alt="Circle"> | `gamepad face east` | Taunt / Parry, cancel/back in menus |
-| **L / L1** | <img src="assets/ps4_glyphs/l1.png" height="18" alt="L1"> | `gamepad shoulder l` / `trigger l` | Shoot / Throw |
-| **R / R1** | <img src="assets/ps4_glyphs/r1.png" height="18" alt="R1"> | `gamepad shoulder r` / `trigger r` | Mach Dash / Run |
-| **Start** | <img src="assets/ps4_glyphs/start.png" height="18" alt="Start"> | `gamepad start` | Pause / resume gameplay, open pause menu |
-| **Select** | <img src="assets/ps4_glyphs/select.png" height="18" alt="Select"> | `gamepad select` | Pause / secondary menu confirm |
-
-</div>
 
 ---
 
