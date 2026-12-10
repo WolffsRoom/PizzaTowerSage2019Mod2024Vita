@@ -35,7 +35,7 @@ An unofficial PlayStation Vita port of the [Pizza Tower '19 Plus: SAGE Demo](htt
 - Optimized GameMaker runtime, collision handling and palette shaders
 - OpenAL audio with FMOD event support
 - Custom loading screen, LiveArea and digital manual
-- Save support, trophies and optional Brazilian Portuguese translation
+- Save support, trophies (requires NoTrpDrm) and optional Brazilian Portuguese translation
 
 ## Technical Overview
 
@@ -92,6 +92,8 @@ The runtime combines a GameMaker virtual machine with native fast paths, a vitaG
 - Dedicated Title ID `PT19PLUS1`, keeping the installation separate from other Pizza Tower ports.
 - Custom LiveArea artwork, digital manual and trophy integration.
 - Optional Brazilian Portuguese translation with language selection when the corresponding archive is installed.
+
+**Recommended clock:** CPU 444 MHz / GPU 222 MHz. Performance ranges from 50 to 60 FPS depending on the amount of action on screen, according to project testing.
 
 ## Runtime Architecture
 
@@ -238,6 +240,7 @@ For more information on build options and dependency sources, see [BUILDING.md](
 - [Rinnegatamante](https://github.com/Rinnegatamante/vitaGL) for vitaGL
 - [VitaSDK](https://vitasdk.org/) and the Vita homebrew community
 - [UndertaleModTool](https://github.com/UnderminersTeam/UndertaleModTool) for game data analysis
+- [MrPumpkin_P](https://gamebanana.com/mods/541036) for the Brazilian Portuguese translation
 - Wolff's Room for the PS Vita port
 
 ## Legal Notice
